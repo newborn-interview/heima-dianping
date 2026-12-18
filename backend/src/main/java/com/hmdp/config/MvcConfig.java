@@ -34,12 +34,14 @@ public class MvcConfig implements WebMvcConfigurer {
                         , "/shop-type/**"
                         , "/upload/**"
                         , "/voucher/**"
+                        , "/actuator/health"
                 )
                 .order(1);
         //Token续命拦截器
         registry
                 .addInterceptor(new RefreshTokenInterceptor(stringRedisTemplate))
                 .addPathPatterns("/**")
+                .excludePathPatterns("/actuator/health")
                 .order(0);
     }
 }

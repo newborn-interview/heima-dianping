@@ -27,11 +27,14 @@ mysql -h 127.0.0.1 -P 3306 -u root -p -e 'CREATE DATABASE `example_db` CHARACTER
 ```sh
 docker compose up -d --build --wait
 docker compose ps
+curl -fsS http://127.0.0.1:18181/actuator/health
 curl -fsS http://127.0.0.1:18180/api/shop-type/list
 docker compose exec redis redis-cli ping
 docker compose logs -f frontend backend redis
 docker compose down
 ```
+
+后端健康检查通过 Spring Boot Actuator 检查 MySQL 和 Redis。
 
 `docker compose down` 会保留 Redis 和图片卷。端口可用 `FRONTEND_PORT`、`BACKEND_PORT` 覆盖，MySQL 的地址和端口可用 `MYSQL_HOST`、`MYSQL_PORT` 覆盖。Linux 上如果容器无法解析默认的主机名，可以通过 `MYSQL_HOST` 提供容器可访问的宿主机地址。
 
