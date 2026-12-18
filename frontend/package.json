@@ -1,0 +1,20 @@
+{
+  "name": "heima-dianping-frontend-codes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "由 heima-dianping-frontend-dist 发行包反推的黑马点评前端 Vue 2 多页源码",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "0.18.0",
+    "element-ui": "2.15.3",
+    "vue": "2.7.16"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue2": "2.3.3",
+    "vite": "5.4.11"
+  }
+}

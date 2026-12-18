@@ -1,0 +1,65 @@
+name: hmdp-official
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-18180}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - type: volume
+        source: uploads
+        target: /data/imgs/blogs
+        read_only: true
+        volume:
+          nocopy: true
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-18181}:18181"
+    environment:
+      SPRING_CONFIG_IMPORT: file:/run/secrets/mysql-config.yaml
+      SPRING_DATASOURCE_URL: "jdbc:mysql://${MYSQL_HOST:-host.docker.internal}:${MYSQL_PORT:-3306}/example_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+      SPRING_REDIS_HOST: redis
+      HMDP_UPLOAD_DIR: /data/imgs/blogs
+    secrets:
+      - source: mysql-config
+        target: mysql-config.yaml
+    volumes:
+      - uploads:/data/imgs/blogs
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:18181/blog/hot | grep -Fq '\"success\":true'"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+secrets:
+  mysql-config:
+    file: "${MYSQL_CONFIG_FILE:-${HOME}/Downloads/hm-dianping/config/application.yaml}"
+
+volumes:
+  redis-data:
+  uploads:
