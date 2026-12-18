@@ -23,5 +23,7 @@ spring:
 mybatis-plus:
   type-aliases-package: com.hmdp.entity # 别名扫描包
 logging:
+  pattern:
+    dateformat: "yyyy-MM-dd HH:mm:ss.SSS XXX,Asia/Shanghai"
   level:
     com.hmdp: debug

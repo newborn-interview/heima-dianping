@@ -34,7 +34,7 @@ docker compose logs -f frontend backend redis
 docker compose down
 ```
 
-后端健康检查通过 Spring Boot Actuator 检查 MySQL 和 Redis。
+后端健康检查通过 Spring Boot Actuator 检查 MySQL 和 Redis。后端应用日志按北京时间显示，带 `+08:00` 偏移。
 
 `docker compose down` 会保留 Redis 和图片卷。端口可用 `FRONTEND_PORT`、`BACKEND_PORT` 覆盖，MySQL 的地址和端口可用 `MYSQL_HOST`、`MYSQL_PORT` 覆盖。Linux 上如果容器无法解析默认的主机名，可以通过 `MYSQL_HOST` 提供容器可访问的宿主机地址。
 
