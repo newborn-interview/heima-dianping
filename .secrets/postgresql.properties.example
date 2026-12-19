@@ -1,0 +1,3 @@
+spring.datasource.url=jdbc:postgresql://<host>:<port>/<database>?connectTimeout=4&options=-c%20TimeZone%3DAsia%2FShanghai
+spring.datasource.username=<username>
+spring.datasource.password=<password>

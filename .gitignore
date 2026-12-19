@@ -2,7 +2,8 @@
 .env
 .env.*
 !.env.example
-/.secrets/
+/.secrets/*
+!/.secrets/postgresql.properties.example
 
 # Operating system and IDE files
 .DS_Store

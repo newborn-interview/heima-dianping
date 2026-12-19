@@ -26,13 +26,11 @@ services:
     ports:
       - "127.0.0.1:${BACKEND_PORT:-18181}:18181"
     environment:
-      SPRING_CONFIG_IMPORT: file:/run/secrets/mysql-config.yaml
-      SPRING_DATASOURCE_URL: "jdbc:mysql://${MYSQL_HOST:-host.docker.internal}:${MYSQL_PORT:-3306}/example_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+      SPRING_CONFIG_IMPORT: file:/run/secrets/postgresql.properties
       SPRING_REDIS_HOST: redis
       HMDP_UPLOAD_DIR: /data/imgs/blogs
     secrets:
-      - source: mysql-config
-        target: mysql-config.yaml
+      - postgresql.properties
     volumes:
       - uploads:/data/imgs/blogs
     depends_on:
@@ -59,8 +57,8 @@ services:
       retries: 10
 
 secrets:
-  mysql-config:
-    file: "${MYSQL_CONFIG_FILE:-${HOME}/Downloads/hm-dianping/config/application.yaml}"
+  postgresql.properties:
+    file: ./.secrets/postgresql.properties
 
 volumes:
   redis-data:

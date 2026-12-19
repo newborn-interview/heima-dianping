@@ -257,7 +257,9 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
         });
         //根据id查询shop
         String join = StrUtil.join(",", ids);
-        List<Shop> shopList = lambdaQuery().in(Shop::getId, ids).last("order by field(id,"+join+")").list();
+        List<Shop> shopList = lambdaQuery().in(Shop::getId, ids)
+                .last("ORDER BY array_position(ARRAY[" + join + "]::bigint[], id)")
+                .list();
         for (Shop shop : shopList) {
             shop.setDistance(distanceMap.get(shop.getId().toString()).getValue());
         }
