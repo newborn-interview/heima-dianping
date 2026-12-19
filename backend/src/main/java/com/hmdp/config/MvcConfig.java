@@ -29,6 +29,7 @@ public class MvcConfig implements WebMvcConfigurer {
                 .addInterceptor(new LoginInterceptor())
                 .excludePathPatterns("/user/code"
                         , "/user/login"
+                        , "/user/logout"
                         , "/blog/hot"
                         , "/shop/**"
                         , "/shop-type/**"
@@ -41,7 +42,7 @@ public class MvcConfig implements WebMvcConfigurer {
         registry
                 .addInterceptor(new RefreshTokenInterceptor(stringRedisTemplate))
                 .addPathPatterns("/**")
-                .excludePathPatterns("/actuator/health")
+                .excludePathPatterns("/actuator/health", "/user/logout")
                 .order(0);
     }
 }

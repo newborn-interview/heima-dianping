@@ -5,7 +5,7 @@
       <div class="header-title"></div>
       <div class="header-share">...</div>
     </div>
-    <div style="height: 85%; overflow-y: scroll; overflow-x: hidden">
+    <div v-if="blog.id" style="height: 85%; overflow-y: scroll; overflow-x: hidden">
       <div
         class="blog-info-box"
         ref="swiper"
@@ -32,14 +32,14 @@
         </div>
       </div>
       <div class="blog-text" v-html="blog.content"></div>
-      <div class="shop-basic">
+      <div v-if="shop.id" class="shop-basic">
         <div class="shop-icon">
           <img :src="shop.image" alt="">
         </div>
         <div style="width: 80%">
           <div class="name">{{ shop.name }}</div>
           <div>
-            <el-rate v-model="shop.score/10"></el-rate>
+            <el-rate :value="shop.score / 10" disabled></el-rate>
           </div>
           <div class="shop-avg">￥{{ shop.avgPrice }}/人</div>
         </div>
@@ -72,7 +72,7 @@
               <div class="comment-user">叶小乙 <span>Lv5</span></div>
               <div style="display: flex">
                 打分
-                <el-rate disabled v-model="4.5"></el-rate>
+                <el-rate disabled :value="4.5"></el-rate>
               </div>
               <div style="padding: 5px 0; font-size: 14px">
                 某平台上买的券，价格可以当工作餐吃，虽然价格便宜，但是这家店一点都没有...
@@ -96,7 +96,7 @@
       </div>
       <div class="blog-divider"></div>
     </div>
-    <div class="foot">
+    <div v-if="blog.id" class="foot">
       <div class="foot-box">
         <div class="foot-view" @click="addLike()">
           <svg t="1646634642977" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2187" width="26" height="26">
@@ -175,7 +175,7 @@ export default {
     },
     queryBlogById(id) {
       axios
-        .get('/blog/' + id)
+        .get('/blog/' + id, { loginReturnHome: true })
         .then(({ data }) => {
           data.images = data.images.split(',')
           this.blog = data

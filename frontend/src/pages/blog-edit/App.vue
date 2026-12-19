@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div v-if="loggedIn" id="app">
     <div class="header">
       <div class="header-cancel-btn" @click="goBack">取消</div>
       <div class="header-title">&nbsp;&nbsp;发笔记<i class="el-icon-info"></i></div>
@@ -65,6 +65,7 @@ export default {
   data() {
     return {
       util,
+      loggedIn: false,
       fileList: [], // 文件列表
       params: {},
       showDialog: false,
@@ -75,7 +76,6 @@ export default {
   },
   created() {
     this.checkLogin()
-    this.queryShops()
   },
   methods: {
     queryShops() {
@@ -119,19 +119,13 @@ export default {
         .catch(this.$message.error)
     },
     checkLogin() {
-      // 获取token
-      const token = sessionStorage.getItem('token')
-      if (!token) {
-        location.href = 'login.html'
-      }
-      // 查询用户信息
       axios
-        .get('/user/me')
-        .then()
-        .catch((err) => {
-          this.$message.error(err)
-          setTimeout(() => (location.href = 'login.html'), 200)
+        .get('/user/me', { loginReturnHome: true })
+        .then(() => {
+          this.loggedIn = true
+          this.queryShops()
         })
+        .catch(this.$message.error)
     },
     goBack() {
       history.back()

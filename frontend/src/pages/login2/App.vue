@@ -12,7 +12,7 @@
           <el-input placeholder="请输入密码" v-model="form.password"></el-input>
           <div style="text-align: center; color: #8c939d; margin: 5px 0"><a href="javascript:void(0)">忘记密码</a></div>
           <el-button @click="login" style="width: 100%; background-color: #f63; color: #fff;">登录</el-button>
-          <div style="text-align: right; color: #333333; margin: 5px 0"><a href="/login.html">验证码登录</a></div>
+          <div style="text-align: right; color: #333333; margin: 5px 0"><a :href="'/login.html' + loginQuery" @click.prevent="switchLogin">验证码登录</a></div>
         </div>
         <div class="login-radio">
           <div>
@@ -33,16 +33,20 @@
 
 <script>
 import axios from '@/api/axios'
+import { goBack, switchLogin } from '../login/navigation'
 
 export default {
   name: 'Login2Page',
   data() {
     return {
       radio: '',
+      loginQuery: location.search,
       form: {}
     }
   },
   methods: {
+    goBack,
+    switchLogin,
     login() {
       if (!this.radio) {
         this.$message.error('请先确认阅读用户协议！')
@@ -59,9 +63,6 @@ export default {
           location.href = '/info.html'
         })
         .catch((err) => this.$message.error(err))
-    },
-    goBack() {
-      history.back()
     }
   }
 }

@@ -161,8 +161,9 @@ export default {
         .then(() => {
           // 清理session
           sessionStorage.removeItem('token')
+          sessionStorage.removeItem('userInfo')
           // 跳转
-          location.href = '/'
+          location.replace('/')
         })
         .catch(this.$message.error)
     },

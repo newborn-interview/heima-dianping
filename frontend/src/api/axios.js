@@ -11,7 +11,8 @@ export const token = sessionStorage.getItem('token')
 
 axios.interceptors.request.use(
   (config) => {
-    if (token) config.headers['authorization'] = token
+    const currentToken = sessionStorage.getItem('token')
+    if (currentToken) config.headers['authorization'] = currentToken
     return config
   },
   (error) => {
@@ -29,10 +30,14 @@ axios.interceptors.response.use(
   },
   function (error) {
     console.log(error)
-    if (error.response.status === 401) {
-      setTimeout(() => {
-        location.href = '/login.html'
-      }, 200)
+    if (error.response?.status === 401) {
+      if (error.config?.loginReturnHome) {
+        location.replace('/login.html?returnHome=1')
+      } else {
+        setTimeout(() => {
+          location.href = '/login.html'
+        }, 200)
+      }
       return Promise.reject('请先登录')
     }
     return Promise.reject('服务器异常')
