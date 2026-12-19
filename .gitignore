@@ -5,6 +5,9 @@
 /.secrets/*
 !/.secrets/postgresql.properties.example
 
+# Local agent instructions
+/AGENTS.md
+
 # Operating system and IDE files
 .DS_Store
 .idea/
