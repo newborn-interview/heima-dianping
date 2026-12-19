@@ -7,7 +7,7 @@
           <i slot="prefix" class="el-input__icon el-icon-search"></i>
         </el-input>
       </div>
-      <div class="header-icon" @click="toPage(4)"><i class="el-icon-user"></i></div>
+      <div class="header-icon" @click="openProfile"><i class="el-icon-user"></i></div>
     </div>
     <div class="type-list">
       <div class="type-box" v-for="t in types" :key="t.id" @click="toShopList(t.id, t.name)">
@@ -38,6 +38,7 @@
 <script>
 import axios from '@/api/axios'
 import FootBar from '@/components/FootBar.vue'
+import { openProfile } from '@/pages/login/navigation'
 
 export default {
   name: 'IndexPage',
@@ -56,6 +57,7 @@ export default {
     this.queryHotBlogsScroll()
   },
   methods: {
+    openProfile,
     queryTypes() {
       axios
         .get('/shop-type/list')

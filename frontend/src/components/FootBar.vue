@@ -23,6 +23,8 @@
 </template>
 
 <script>
+import { openProfile } from '@/pages/login/navigation'
+
 export default {
   name: 'FootBar',
   props: ['activeBtn'],
@@ -31,7 +33,7 @@ export default {
       if (i === 0) {
         location.href = '/blog-edit.html'
       } else if (i === 4) {
-        location.href = '/info.html'
+        openProfile()
       } else if (i === 1) {
         location.href = '/'
       }

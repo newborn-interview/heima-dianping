@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div v-if="user" id="app">
     <div class="header">
       <div class="header-back-btn" @click="goBack"><i class="el-icon-arrow-left"></i></div>
       <div class="header-title">个人主页&nbsp;&nbsp;&nbsp;</div>
@@ -70,7 +70,7 @@ export default {
   components: { FootBar },
   data() {
     return {
-      user: '',
+      user: null,
       activeName: '1',
       info: {},
       blogs: [],
@@ -120,7 +120,7 @@ export default {
     queryUser() {
       // 查询用户信息
       axios
-        .get('/user/me')
+        .get('/user/me', { loginReturnHome: true })
         .then(({ data }) => {
           // 保存用户
           this.user = data
@@ -129,9 +129,7 @@ export default {
           // 查询用户笔记
           this.queryBlogs()
         })
-        .catch((err) => {
-          location.href = 'login.html'
-        })
+        .catch(this.$message.error)
     },
     goBack() {
       history.back()

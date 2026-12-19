@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { loginWithHomeReturn } from '@/pages/login/navigation'
 
 // 原 common.js 中注释掉的直连地址：http://192.168.50.115:8081
 export const commonURL = '/api'
@@ -32,7 +33,7 @@ axios.interceptors.response.use(
     console.log(error)
     if (error.response?.status === 401) {
       if (error.config?.loginReturnHome) {
-        location.replace('/login.html?returnHome=1')
+        location.replace(loginWithHomeReturn)
       } else {
         setTimeout(() => {
           location.href = '/login.html'
