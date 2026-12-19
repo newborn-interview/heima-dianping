@@ -12,4 +12,4 @@
 
 ## 本仓库的运行方式
 
-`backend/` 基于上游的 `master` 完整版，已适配 PostgreSQL。请按[仓库根目录 README](../README.md)启动服务。后端首次连接项目 Redis 时会创建 `stream.orders` 及其消费组 `g1`。
+`backend/` 基于上游的 `master` 完整版，已适配 PostgreSQL。请按 [使用指南](../docs/usage/README.md) 启动服务。后端首次连接项目 Redis 时会创建 `stream.orders` 及其消费组 `g1`。
