@@ -1,5 +1,23 @@
-.DS_Store
+# Local configuration and credentials
 .env
 .env.*
 !.env.example
-.secrets/
+/.secrets/
+
+# Operating system and IDE files
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# Local logs
+*.log
