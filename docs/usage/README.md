@@ -16,6 +16,7 @@ docker compose ps
 ## 日常操作
 
 - 查看后端日志运行 `docker compose logs -f --tail 100 backend`。
+- 若后端日志出现 `remaining connection slots are reserved`，说明 PostgreSQL 实例的普通连接槽已满。项目后端每个容器最多使用 3 个数据库连接。待实例有空闲连接后，重新运行 `./scripts/up.sh` 启动服务。
 - 更新数据库配置后运行 `./scripts/up.sh --force-recreate`，让后端重新加载配置。
 - 停止服务运行 `docker compose down`，Redis 数据和上传图片所在的卷会保留。
 
